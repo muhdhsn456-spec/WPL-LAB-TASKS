@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Threads Signup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fafafa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .signup-card {
+      width: 360px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .signup-card h1 {
+      text-align: center;
+      color: #5b21b6;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #7c3aed;
+    }
+
+    .btn-signup {
+      width: 100%;
+      background-color: #5b21b6;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn-signup:hover {
+      background-color: #7c3aed;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
+    .login-link a {
+      color: #5b21b6;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="signup-card">
+  <h1>Threads</h1>
+  
+  <form onsubmit="return validateForm()">
+
+    <div class="form-group">
+      <input type="text" id="username" placeholder="Username" required>
+      <div id="usernameErr" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <input type="email" id="email" placeholder="Email" required>
+      <div id="emailErr" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <input type="password" id="password" placeholder="Password (min 6 chars)" required>
+      <div id="passwordErr" class="error"></div>
+    </div>
+
+    <div class="form-group">
+      <input type="password" id="cpassword" placeholder="Confirm Password" required>
+      <div id="cpasswordErr" class="error"></div>
+    </div>
+
+    <button type="submit" class="btn-signup">Sign Up</button>
+  </form>
+
+  <div class="login-link">
+    Already have an account? <a href="#">Log in</a>
+  </div>
+</div>
+
+<script>
+  function validateForm() {
+    let ok = true;
+
+    const username = usernameInput = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const cpassword = document.getElementById("cpassword").value;
+
+    usernameErr.innerHTML = "";
+    emailErr.innerHTML = "";
+    passwordErr.innerHTML = "";
+    cpasswordErr.innerHTML = "";
+
+    if (username === "") {
+      usernameErr.innerHTML = "Username is required";
+      ok = false;
+    }
+
+    if (!email.includes("@")) {
+      emailErr.innerHTML = "Enter a valid email";
+      ok = false;
+    }
+
+    if (password.length < 6) {
+      passwordErr.innerHTML = "Password must be at least 6 characters";
+      ok = false;
+    }
+
+    if (password !== cpassword) {
+      cpasswordErr.innerHTML = "Passwords do not match";
+      ok = false;
+    }
+
+    return ok;
+  }
+</script>
+
+</body>
+</html>
